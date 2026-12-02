@@ -22,6 +22,8 @@ Use pull requests to merge completed work into `main`. Keep model weights and lo
 
 See [`DATA_AND_PREPROCESSING.md`](DATA_AND_PREPROCESSING.md) for the beginner-friendly explanation and the exact reproducible command. The shared preprocessing v1 uses HU clipping `[-1000, 400]`, scales CT values to `[0,1]`, standardizes axial orientation, and resizes paired CT/mask slices to `256×256` (bilinear CT, nearest-neighbor mask). All-background slices are retained; physical spacing is recorded, not resampled.
 
+For the current E1 baseline and the shared rules for comparing U-Net variants, see [`MODEL_EXPERIMENT_PROTOCOL_CN.md`](MODEL_EXPERIMENT_PROTOCOL_CN.md) (Chinese). It defines the shared training settings, validation-only checkpoint/threshold selection, required metrics, and explains model weights versus hyperparameters and checkpoints.
+
 ## Citation and license
 
 Dataset source: [MedOtter/COVID-19-20](https://huggingface.co/datasets/MedOtter/COVID-19-20). CT images are CC BY 4.0 and annotations CC0 according to the dataset card. Cite:
