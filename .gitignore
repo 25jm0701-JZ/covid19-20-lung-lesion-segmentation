@@ -1,0 +1,18 @@
+# Local data, caches, and model outputs
+**/Train/
+**/train/
+**/val/
+**/test/
+**/preprocessed_2d_seed42/
+**/*.nii
+**/*.nii.gz
+**/*.npz
+**/outputs/
+**/checkpoints/
+**/*.pt
+**/*.pth
+.venv/
+.venv_*/
+venv/
+__pycache__/
+
