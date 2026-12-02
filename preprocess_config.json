@@ -1,0 +1,19 @@
+{
+  "status": "project preprocessing v1; use the same settings for every experiment",
+  "split_manifest": "split_seed42.csv",
+  "split_counts": {
+    "train": 139,
+    "val": 30,
+    "test": 30
+  },
+  "orientation": "canonical RAS using NIfTI qform/sform; all slices in axial plane",
+  "ct": "clip HU to [-1000, 400], scale to [0,1], store float16",
+  "mask": "binary {0,1}, nearest-neighbor resize, store uint8",
+  "resize_xy": "256x256 per axial slice; bilinear CT, nearest-neighbor mask",
+  "slices": "keep all slices including all-background slices",
+  "spacing": "do not resample physical spacing; retain original spacing in index.csv/NPZ metadata",
+  "augmentation": "none in cache; apply online to training split only; validation/test no augmentation",
+  "cache": "one compressed NPZ per case; image/mask arrays shaped (Z,1,256,256)",
+  "caveat": "If these settings are changed later, regenerate the shared cache once and use the replacement for every experiment"
+}
+
