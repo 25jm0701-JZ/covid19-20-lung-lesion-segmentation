@@ -4,8 +4,6 @@ import numpy as np
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parent
-WINDOW=(-1000.0,400.0)
-TARGET=(256,256)
 DTYPES={2:np.uint8,4:np.int16,8:np.int32,16:np.float32,64:np.float64,256:np.int8,512:np.uint16,768:np.uint32}
 
 def header_and_data(path):
@@ -73,7 +71,18 @@ parser=argparse.ArgumentParser(description='Apply the shared split and preproces
 parser.add_argument('--train-dir',type=Path,default=ROOT/'Train',help='Downloaded Hugging Face Train folder containing flat CT/mask pairs.')
 parser.add_argument('--output-dir',type=Path,default=ROOT,help='Folder in which preprocessed_2d_seed42 will be created.')
 parser.add_argument('--manifest',type=Path,default=ROOT/'split_seed42.csv',help='Shared split_seed42.csv file.')
+parser.add_argument('--config',type=Path,default=ROOT/'preprocess_config.json',help='Shared machine-readable preprocessing settings.')
 args=parser.parse_args()
+with args.config.open(encoding='utf-8') as f: PREPROCESS_CONFIG=json.load(f)
+WINDOW=tuple(float(x) for x in PREPROCESS_CONFIG['hu_window_hu'])
+TARGET=tuple(int(x) for x in PREPROCESS_CONFIG['target_size_xy'])
+if len(WINDOW)!=2 or WINDOW[0]>=WINDOW[1]: raise ValueError('Invalid hu_window_hu in preprocessing config')
+if len(TARGET)!=2 or min(TARGET)<=0: raise ValueError('Invalid target_size_xy in preprocessing config')
+if PREPROCESS_CONFIG.get('keep_all_slices') is not True: raise ValueError('This v1 script must retain every axial slice')
+if PREPROCESS_CONFIG.get('resample_physical_spacing') is not False: raise ValueError('This v1 script does not resample physical spacing')
+ct_interpolation={'bilinear':Image.Resampling.BILINEAR}.get(PREPROCESS_CONFIG.get('ct_resize_interpolation'))
+mask_interpolation={'nearest':Image.Resampling.NEAREST}.get(PREPROCESS_CONFIG.get('mask_resize_interpolation'))
+if ct_interpolation is None or mask_interpolation is None: raise ValueError('Unsupported interpolation in preprocessing config')
 OUT=args.output_dir.resolve()/'preprocessed_2d_seed42'
 OUT.mkdir(parents=True,exist_ok=True)
 with args.manifest.open(encoding='utf-8-sig',newline='') as f: manifest=list(csv.DictReader(f))
@@ -90,8 +99,8 @@ for n,row in enumerate(manifest,1):
     lo,hi=WINDOW; ct=np.clip(ct.astype(np.float32),lo,hi); ct=(ct-lo)/(hi-lo)
     zcount=ct.shape[2]; images=np.empty((zcount,1,*TARGET),dtype=np.float16); labels=np.empty((zcount,1,*TARGET),dtype=np.uint8)
     for z in range(zcount):
-        im=Image.fromarray(ct[:,:,z].T.astype(np.float32),mode='F').resize(TARGET,Image.Resampling.BILINEAR)
-        ma=Image.fromarray((mask[:,:,z].T>0).astype(np.uint8)*255).resize(TARGET,Image.Resampling.NEAREST)
+        im=Image.fromarray(ct[:,:,z].T.astype(np.float32),mode='F').resize(TARGET,ct_interpolation)
+        ma=Image.fromarray((mask[:,:,z].T>0).astype(np.uint8)*255).resize(TARGET,mask_interpolation)
         images[z,0]=np.asarray(im,dtype=np.float16)
         labels[z,0]=(np.asarray(ma)>0).astype(np.uint8)
     np.savez_compressed(OUT/(case+'.npz'),image=images,mask=labels,
@@ -104,6 +113,7 @@ for n,row in enumerate(manifest,1):
 with (OUT/'index.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.DictWriter(f,fieldnames=index[0].keys());w.writeheader();w.writerows(index)
 config={'status':'project preprocessing v1; use the same settings for every experiment',
+        'preprocess_config':str(args.config.resolve()),
         'split_manifest':str(args.manifest.resolve()),'split_counts':counts,'orientation':'canonical RAS using NIfTI qform/sform; all slices in axial plane',
         'ct':'clip HU to [-1000, 400], scale to [0,1], store float16','mask':'binary {0,1}, nearest-neighbor resize, store uint8',
         'resize_xy':'256x256 per axial slice; bilinear CT, nearest-neighbor mask','slices':'keep all slices including all-background slices',

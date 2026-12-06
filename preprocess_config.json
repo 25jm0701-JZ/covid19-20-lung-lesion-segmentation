@@ -1,6 +1,13 @@
 {
   "status": "project preprocessing v1; use the same settings for every experiment",
   "split_manifest": "split_seed42.csv",
+  "hu_window_hu": [-1000, 400],
+  "target_size_xy": [256, 256],
+  "ct_resize_interpolation": "bilinear",
+  "mask_resize_interpolation": "nearest",
+  "keep_all_slices": true,
+  "orientation_target": "RAS axial",
+  "resample_physical_spacing": false,
   "split_counts": {
     "train": 139,
     "val": 30,
@@ -16,4 +23,3 @@
   "cache": "one compressed NPZ per case; image/mask arrays shaped (Z,1,256,256)",
   "caveat": "If these settings are changed later, regenerate the shared cache once and use the replacement for every experiment"
 }
-
