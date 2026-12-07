@@ -1,0 +1,50 @@
+{
+  "output_shape": [
+    2,
+    1,
+    256,
+    256
+  ],
+  "initial_sha256": "1498c09a179034db1671f251b6376285abe310017730c7bafc9e47921c9f300b",
+  "parameters": 1965885,
+  "count_check": {
+    "tp": 1.25,
+    "fn": 0.75,
+    "fp": 0.25,
+    "power": 0.75
+  },
+  "slices": [
+    {
+      "case_id": "volume-covid19-A-0003",
+      "ras_z": 98,
+      "lesion_fraction": 0.0523529052734375
+    },
+    {
+      "case_id": "volume-covid19-A-0013",
+      "ras_z": 122,
+      "lesion_fraction": 0.028076171875
+    },
+    {
+      "case_id": "volume-covid19-A-0025",
+      "ras_z": 26,
+      "lesion_fraction": 0.05963134765625
+    },
+    {
+      "case_id": "volume-covid19-A-0041",
+      "ras_z": 39,
+      "lesion_fraction": 0.030792236328125
+    }
+  ],
+  "initial_mean_hard_dice": 0.0,
+  "final_mean_hard_dice": 0.9407992511987686,
+  "final_slice_dice": [
+    0.953029453754425,
+    0.9031938314437866,
+    0.9317547082901001,
+    0.9752190113067627
+  ],
+  "steps": 80,
+  "seconds": 5.0917437999887625,
+  "pass": true,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

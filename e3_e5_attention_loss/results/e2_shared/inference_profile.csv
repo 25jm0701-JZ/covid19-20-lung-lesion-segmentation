@@ -1,0 +1,2 @@
+﻿experiment,device,batch,iterations,latency_mean_ms,latency_p50_ms,latency_p95_ms,peak_allocated_mib,additional_peak_allocated_mib
+E2-shared,NVIDIA GeForce RTX 4060 Laptop GPU,1,100,14.04611584186554,15.039599895477295,20.535909843444824,74.296875,60.125
