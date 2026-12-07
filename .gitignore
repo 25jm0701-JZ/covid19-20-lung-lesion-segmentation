@@ -21,3 +21,7 @@ __pycache__/
 **/progress.json
 **/progress_dashboard.html
 
+# E2 prediction and shared quality-control artifacts
+**/predictions/
+**/quality_control/
+**/qc_overlays/

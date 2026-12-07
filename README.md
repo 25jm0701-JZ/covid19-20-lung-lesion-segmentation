@@ -2,6 +2,12 @@
 
 A course project comparing deep-learning approaches for segmenting COVID-19 lesions in chest CT. This repository is the project coordination and reproducibility hub: it contains the fixed case split, the shared preprocessing method, and the per-experiment code and result tables — but **does not contain CT scans, masks, cached image data, or model weights**. Each group member downloads the public data locally and prepares it with the same script and configuration.
 
+## Shared Data & Protocol → E1 → E2
+
+- **Shared Data & Protocol:** [preprocessing](DATA_AND_PREPROCESSING.md), [fixed split](split_seed42.csv), [experiment protocol](MODEL_EXPERIMENT_PROTOCOL_CN.md), [project handoff](PROJECT_HANDOFF_FOR_AI_CN.md).
+- **E1:** [2D U-Net](e1_unet/README.md).
+- **E2:** [UNet++ entry point](e2_unetpp/README.md), [experiment note](e2_unetpp/E2_MODEL_NOTE_LUOLIN.md), [results and verified comparison](e2_unetpp/E2_RESULTS_CN.md), [implementation](e2_unetpp/E2_IMPLEMENTATION_CN.md), [per-case metrics](e2_unetpp/E2_test_per_case.csv), [data processing report](e2_unetpp/DATA_PROCESSING_REPORT_CN.md).
+
 ## Project workflow
 
 1. Download the public `Train` data from [MedOtter/COVID-19-20](https://huggingface.co/datasets/MedOtter/COVID-19-20/tree/main/Train).
@@ -21,6 +27,11 @@ covid19-20-lung-lesion-segmentation/
 ├── prepare_data.py                 shared preprocessing script
 ├── preprocess_config.json          shared preprocessing settings (v1)
 ├── split_seed42.csv                the only case-level split: 139 / 30 / 30
+├── create_data_deliverables.py     shared CT/mask audit and QC exports
+├── e2_unetpp/                      E2 — UNet++ code, notes and metrics
+│   ├── models/unetpp.py            network implementation
+│   ├── train_e2.py                 training and evaluation entry point
+│   └── README.md                   E2 run commands and result links
 └── e1_unet/                        E1 — standard 2D U-Net baseline
     ├── README.md                   model, results, run commands
     ├── configs/                    round-1 and official (round-2) configs
@@ -29,7 +40,7 @@ covid19-20-lung-lesion-segmentation/
     └── src/                        model, data loader, train/calibrate/evaluate/predict
 ```
 
-Each experiment lives in its own top-level folder (`e1_unet/`, later `e2_unetpp/`, …) so that
+Each experiment lives in its own top-level folder (`e1_unet/`, `e2_unetpp/`, …) so that
 the shared files stay at the root and the E1 → E2 → E3 → E4 chain stays readable.
 
 ## Experiments
@@ -37,9 +48,11 @@ the shared files stay at the root and the E1 → E2 → E3 → E4 chain stays re
 | ID | Model | Status | Validation Dice | Test Dice | Where |
 |---|---|---|---:|---:|---|
 | E1 | Standard 2D U-Net | **done** (round 2, threshold 0.0005) | 0.4513 | 0.3835 | [`e1_unet/`](e1_unet/README.md) |
-| E2 | U-Net++ | in progress | — | — | branch `luolin/e2-unetpp` |
+| E2 | UNet++ | **done** (threshold 0.05, epoch 19) | 0.7206 | 0.6650 | [`e2_unetpp/`](e2_unetpp/README.md) |
 | E3 | Attention U-Net | planned | — | — | — |
 | E4 | Loss ablation | planned | — | — | — |
+
+E2 Dice values in the table use pooled voxel counts. Its case-macro test Dice is 0.5949 (E1: 0.3568). Sampling, Soft Dice smoothing and validation-search differences are documented in [E2 implementation](e2_unetpp/E2_IMPLEMENTATION_CN.md).
 
 E1 is the reference row: any new model must be trained and selected under the same rules,
 and its numbers must be reported with the threshold and the aggregation used.
