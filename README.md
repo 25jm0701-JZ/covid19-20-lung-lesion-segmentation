@@ -24,6 +24,7 @@ covid19-20-lung-lesion-segmentation/
 ├── DATA_AND_PREPROCESSING.md       how to build the shared cache
 ├── MODEL_EXPERIMENT_PROTOCOL_CN.md shared experiment rules (Chinese)
 ├── PROJECT_HANDOFF_FOR_AI_CN.md    project handoff + AI prompt (Chinese)
+├── COMPARABILITY_CN.md             which experiments may be compared, and known deviations
 ├── prepare_data.py                 shared preprocessing script
 ├── preprocess_config.json          shared preprocessing settings (v1)
 ├── split_seed42.csv                the only case-level split: 139 / 30 / 30
@@ -54,8 +55,14 @@ the shared files stay at the root and the E1 → E2 → E3 → E4 chain stays re
 
 E2 Dice values in the table use pooled voxel counts. Its case-macro test Dice is 0.5949 (E1: 0.3568). Sampling, Soft Dice smoothing and validation-search differences are documented in [E2 implementation](e2_unetpp/E2_IMPLEMENTATION_CN.md).
 
-E1 is the reference row: any new model must be trained and selected under the same rules,
-and its numbers must be reported with the threshold and the aggregation used.
+E1 and E2 are **not** trained under one identical recipe, so the 0.2815 Dice gap above mixes architecture with
+training-recipe differences. The controlled comparison uses the retrained U-Net baseline (E1-repro, test Dice
+0.5821), which puts the UNet++ structural gain at **+0.083**. Which numbers may sit in the same table, and which
+project-plan clauses were consciously deviated from, are spelled out in
+[`COMPARABILITY_CN.md`](COMPARABILITY_CN.md) (Chinese).
+
+E1 remains the reference row for the shared data, split, preprocessing and metric definitions — but before
+quoting a cross-experiment gap, check the recipe behind each number and report the threshold with it.
 
 ## Branch suggestions
 
