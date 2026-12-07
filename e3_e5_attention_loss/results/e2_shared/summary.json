@@ -1,0 +1,64 @@
+{
+  "test_metrics": [
+    {
+      "experiment": "E2-shared",
+      "epoch": 14,
+      "threshold": 0.15,
+      "n_cases": 30,
+      "n_slices": 1947,
+      "val_dice": 0.5822004237563907,
+      "val_iou": 0.41063661854019046,
+      "val_precision": 0.6029401577545163,
+      "val_recall": 0.562840040197492,
+      "dice": 0.510459219750692,
+      "iou": 0.3426956995868587,
+      "precision": 0.45160875183879057,
+      "recall": 0.5869458660205497,
+      "tp": 252662,
+      "fp": 306809,
+      "fn": 177807,
+      "fixed05_dice": 0.5175740346504665,
+      "fixed05_iou": 0.34913988741989577,
+      "fixed05_precision": 0.48430955354955735,
+      "fixed05_recall": 0.5557450129974516,
+      "fixed05_tp": 239231,
+      "fixed05_fp": 254732,
+      "fixed05_fn": 191238,
+      "macro_case_dice": 0.40884164986919824
+    }
+  ],
+  "small_lesions": [
+    {
+      "experiment": "E2-shared",
+      "volume_cutoff_mm3": 505.4643714387513,
+      "n_lesions": 56,
+      "n_cases": 18,
+      "mean_coverage": 0.06762398064194805,
+      "median_coverage": 0.0,
+      "zero_coverage_lesions": 50
+    }
+  ],
+  "paired_differences": [],
+  "definition": {
+    "connectivity": 26,
+    "quantile": 0.25,
+    "training_lesions": 1115,
+    "cutoff_mm3": 505.4643714387513
+  },
+  "cache_gt_roundtrip": {
+    "mean_coverage": 0.665310328295897,
+    "zero_coverage_lesions": 11
+  },
+  "inference_profiles": {
+    "E2-shared": {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batch": 1,
+      "iterations": 100,
+      "latency_mean_ms": 14.04611584186554,
+      "latency_p50_ms": 15.039599895477295,
+      "latency_p95_ms": 20.535909843444824,
+      "peak_allocated_mib": 74.296875,
+      "additional_peak_allocated_mib": 60.125
+    }
+  }
+}

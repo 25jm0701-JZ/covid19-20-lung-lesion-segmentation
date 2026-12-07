@@ -15,7 +15,7 @@ from .native import component_grid, component_location, read_pair, to_original_g
 from .train import model_input, precision
 
 
-DISPLAY_ORDER = ("E1-repro", "E3", "E4-fn07", "E4-symmetric")
+DISPLAY_ORDER = ("E1-repro", "E2-shared", "E3", "E4-fn07", "E4-symmetric")
 
 
 def freeze_selection(run_root, experiments, manifest, cache, destination):

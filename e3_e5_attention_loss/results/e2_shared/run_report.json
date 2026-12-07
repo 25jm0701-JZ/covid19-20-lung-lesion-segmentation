@@ -1,0 +1,132 @@
+{
+  "experiment": "E2-shared",
+  "author": "Luolin Liu",
+  "base_commit": "1dc7a46",
+  "model": "UNet++",
+  "trainable_parameters": 2291681,
+  "metrics": {
+    "experiment": "E2-shared",
+    "epoch": 14,
+    "threshold": 0.15,
+    "n_cases": 30,
+    "n_slices": 1947,
+    "val_dice": 0.5822004237563907,
+    "val_iou": 0.41063661854019046,
+    "val_precision": 0.6029401577545163,
+    "val_recall": 0.562840040197492,
+    "dice": 0.510459219750692,
+    "iou": 0.3426956995868587,
+    "precision": 0.45160875183879057,
+    "recall": 0.5869458660205497,
+    "tp": 252662,
+    "fp": 306809,
+    "fn": 177807,
+    "fixed05_dice": 0.5175740346504665,
+    "fixed05_iou": 0.34913988741989577,
+    "fixed05_precision": 0.48430955354955735,
+    "fixed05_recall": 0.5557450129974516,
+    "fixed05_tp": 239231,
+    "fixed05_fp": 254732,
+    "fixed05_fn": 191238,
+    "macro_case_dice": 0.40884164986919824
+  },
+  "small_lesions": {
+    "experiment": "E2-shared",
+    "volume_cutoff_mm3": 505.4643714387513,
+    "n_lesions": 56,
+    "n_cases": 18,
+    "mean_coverage": 0.06762398064194805,
+    "median_coverage": 0.0,
+    "zero_coverage_lesions": 50
+  },
+  "checkpoint_selection": {
+    "threshold": 0.15,
+    "dice": 0.5822004237563907,
+    "iou": 0.41063661854019046,
+    "precision": 0.6029401577545163,
+    "recall": 0.562840040197492,
+    "tp": 322043,
+    "fp": 212078,
+    "fn": 250132,
+    "epoch": 14,
+    "checkpoint": "selected.pt",
+    "sha256": "313d47a907681f44259857130b450c5130b1c06fd9e8c245bc5e8d3d5de3a97a"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "epochs_completed": 21,
+  "stop": "early_stopping",
+  "training_seconds": 641.0188242000295,
+  "validation_seconds": 199.3739739999728,
+  "fit_wall_seconds": 843.196313,
+  "baseline": {
+    "experiment": "E1-repro",
+    "source": "../e3_e4_controlled/summary.json",
+    "test_dice": 0.5821401990072193,
+    "absolute_dice_difference": -0.07168097925652728,
+    "difference_percentage_points": -7.168097925652727,
+    "macro_case_dice": 0.49502548972534627,
+    "small_lesion_mean_coverage": 0.1596169193934557
+  },
+  "audit": {
+    "shared_recipe_exact_match": true,
+    "shared_recipe_matches_E1_repro": true,
+    "selected_by_validation_only": true,
+    "test_models_evaluated": [
+      "E2-shared"
+    ],
+    "matching_test_case_ids_and_foreground_voxel_counts": 30,
+    "native_small_lesion_definition_and_cache_roundtrip_match_baseline": true,
+    "protected_source_unchanged_from_base": [
+      "e1_unet",
+      "e2_unetpp",
+      "split_seed42.csv",
+      "DATA_AND_PREPROCESSING.md",
+      "MODEL_EXPERIMENT_PROTOCOL_CN.md",
+      "PROJECT_HANDOFF_FOR_AI_CN.md",
+      "e3_e5_attention_loss/configs/shared.json"
+    ],
+    "manifest_sha256": "3bc5e766b3085b29ea6b9888f06bd989f92989522fd3221afeb0d8a2a3ca8328",
+    "preprocess_metadata_sha256": "0abd1b6e35d47737d2fbb9c9e2c4399fd7e851d2b47febdfecd45a859c629033",
+    "cache_rebuilt": false
+  },
+  "implementation_environment_differences": {
+    "torch": {
+      "E2-shared": "2.7.1+cu128",
+      "E1-repro": "2.6.0+cu124"
+    },
+    "cuda_runtime": {
+      "E2-shared": "12.8",
+      "E1-repro": "12.4"
+    },
+    "training_backend": {
+      "E2-shared": "eager",
+      "E1-repro": "cuda_graph"
+    },
+    "preprocess_sha256": {
+      "E2-shared": "0abd1b6e35d47737d2fbb9c9e2c4399fd7e851d2b47febdfecd45a859c629033",
+      "E1-repro": "2b5fc6cac13d1ca8553fec89432e5f9cfc9e4d33100114a1ae7854f10bd5e20d"
+    }
+  },
+  "notes": [
+    "E2-shared inherits shared.json without recipe overrides; eager execution follows the supplied run instructions.",
+    "The existing E2 cache was reused. Metadata hashes differ across machines; matching metadata text or voxel counts does not establish bitwise-identical images/masks.",
+    "Small-lesion coverage is mean native-grid component coverage, not lesion detection rate. Cutoff is derived from training masks only.",
+    "Single seed result; report the observed comparison without claiming statistically established architectural superiority.",
+    "Smoke uses four training slices and is not an E3 full training run. No E1/E3/E4 retraining or test evaluation was performed.",
+    "The first evaluator invocation stopped on a Windows GBK stdout encoding error before collect_predictions. It was resumed with UTF-8 using the same selection lock and cached training-lesion definition; Test prediction/evaluation completed once.",
+    "Checkpoints, predictions, raw images and cache files remain local and are not exported to results."
+  ],
+  "environment": {
+    "torch": "2.7.1+cu128",
+    "numpy": "2.2.6",
+    "Pillow": "13.0.0",
+    "scipy": "1.17.1",
+    "nibabel": "5.5.0",
+    "matplotlib": "3.11.2"
+  },
+  "reproduction": {
+    "PYTHONPATH": "e3_e5_attention_loss/src",
+    "train": "python -m attention_experiments.train --cache <existing-cache> --run-root outputs/attention_seed42 --experiments E2-shared",
+    "evaluate_once": "python -m attention_experiments.evaluate --cache <existing-cache> --raw <Train-directory> --run-root outputs/attention_seed42 --experiments E2-shared"
+  }
+}
