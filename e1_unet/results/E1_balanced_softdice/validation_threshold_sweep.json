@@ -1,0 +1,17 @@
+{
+  "validation_cases": 30,
+  "device": "cuda",
+  "best_validation_choice": {
+    "checkpoint": "last_checkpoint.pt",
+    "epoch": 41,
+    "threshold": 0.0005,
+    "dice": 0.4512726981353093,
+    "iou": 0.29138292944921307,
+    "precision": 0.49677726930015603,
+    "recall": 0.4134049897321624,
+    "tp": 236540,
+    "fp": 239609,
+    "fn": 335635
+  },
+  "results_file": "results/E1_balanced_softdice/validation_threshold_sweep.csv"
+}

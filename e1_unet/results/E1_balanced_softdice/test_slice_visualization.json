@@ -1,0 +1,10 @@
+{
+  "case_id": "volume-covid19-A-0031",
+  "slice_index": 35,
+  "threshold": 0.0005,
+  "label_pixels": 1172,
+  "predicted_pixels": 764,
+  "checkpoint": "last_checkpoint.pt",
+  "image": "results/E1_balanced_softdice/test_slice_visualization.png",
+  "note": "Regenerated on CPU float32; a GPU fp16 run differs by a few boundary pixels (762 predicted pixels)."
+}

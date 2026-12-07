@@ -16,3 +16,8 @@
 venv/
 __pycache__/
 
+# Local prediction exports and training progress files
+**/preds/
+**/progress.json
+**/progress_dashboard.html
+

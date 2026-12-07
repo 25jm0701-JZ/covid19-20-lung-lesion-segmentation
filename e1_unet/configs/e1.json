@@ -1,0 +1,18 @@
+{
+  "split_manifest": "../split_seed42.csv",
+  "cache_dir": "../preprocessed_2d_seed42",
+  "output_dir": "results/E1",
+  "seed": 42,
+  "in_channels": 1,
+  "out_channels": 1,
+  "base_channels": 16,
+  "batch_size": 2,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "max_epochs": 50,
+  "early_stopping_patience": 10,
+  "amp": true,
+  "threshold": 0.5,
+  "loss": "0.5 * BCEWithLogits + 0.5 * soft Dice",
+  "augmentation": "random horizontal flip only, training split only"
+}
