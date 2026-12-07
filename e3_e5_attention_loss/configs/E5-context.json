@@ -1,0 +1,32 @@
+{
+  "id": "E5-context",
+  "attention": true,
+  "in_channels": 3,
+  "initialization": "e5_context_from_e4_seed42",
+  "loss": {
+    "name": "focal_tversky_bce",
+    "fn_weight": 0.7,
+    "fp_weight": 0.3,
+    "gamma": 1.3333333333333333,
+    "smooth": 1.0,
+    "bce_fraction": 0.45,
+    "bce_positive_weight": 1.25
+  },
+  "optimizer": {"name": "AdamW", "lr": 0.00038, "min_lr": 0.000025, "weight_decay": 0.0001},
+  "steps_per_epoch": 896,
+  "min_epochs": 36,
+  "max_epochs": 56,
+  "early_stop_patience": 18,
+  "save_all_epochs": true,
+  "warm_logit_scale": 0.35,
+  "augmentation": {
+    "horizontal_flip_probability": 0.5,
+    "rotation_degrees": 9,
+    "scale_range": [0.92, 1.12],
+    "translation_fraction": 0.045,
+    "intensity_gain": [0.92, 1.08],
+    "intensity_offset": 0.020,
+    "small_positive_quantile": 0.25,
+    "reserve_small_positive_fraction": 0.17
+  }
+}

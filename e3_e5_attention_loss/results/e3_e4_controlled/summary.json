@@ -1,0 +1,228 @@
+{
+  "test_metrics": [
+    {
+      "experiment": "E1-repro",
+      "epoch": 35,
+      "threshold": 0.2,
+      "n_cases": 30,
+      "n_slices": 1947,
+      "val_dice": 0.6417812178111061,
+      "val_iou": 0.47251681851786564,
+      "val_precision": 0.6564308088173482,
+      "val_recall": 0.6277712238388605,
+      "dice": 0.5821401990072193,
+      "iou": 0.41057670060157336,
+      "precision": 0.5209836083622491,
+      "recall": 0.659564335643217,
+      "tp": 283922,
+      "fp": 261051,
+      "fn": 146547,
+      "fixed05_dice": 0.5851469382876268,
+      "fixed05_iou": 0.41357435208107984,
+      "fixed05_precision": 0.541217279373296,
+      "fixed05_recall": 0.6368379604570829,
+      "fixed05_tp": 274139,
+      "fixed05_fp": 232384,
+      "fixed05_fn": 156330,
+      "macro_case_dice": 0.49502548972534627
+    },
+    {
+      "experiment": "E3",
+      "epoch": 28,
+      "threshold": 0.05,
+      "n_cases": 30,
+      "n_slices": 1947,
+      "val_dice": 0.5751340753229015,
+      "val_iou": 0.40364083761301106,
+      "val_precision": 0.5740291304393244,
+      "val_recall": 0.5762432822126098,
+      "dice": 0.4888945396297343,
+      "iou": 0.32353436106963745,
+      "precision": 0.37526573459609586,
+      "recall": 0.701221226151012,
+      "tp": 301854,
+      "fp": 502520,
+      "fn": 128615,
+      "fixed05_dice": 0.5076076624990861,
+      "fixed05_iou": 0.34013017203579365,
+      "fixed05_precision": 0.418420620439331,
+      "fixed05_recall": 0.6451149792435692,
+      "fixed05_tp": 277702,
+      "fixed05_fp": 385989,
+      "fixed05_fn": 152767,
+      "macro_case_dice": 0.46686293779906085
+    },
+    {
+      "experiment": "E4-fn07",
+      "epoch": 47,
+      "threshold": 0.0001,
+      "n_cases": 30,
+      "n_slices": 1947,
+      "val_dice": 0.649780678784003,
+      "val_iou": 0.48124083885780544,
+      "val_precision": 0.685022559828588,
+      "val_recall": 0.6179875038231311,
+      "dice": 0.5715603941245103,
+      "iou": 0.4001291981638953,
+      "precision": 0.54687112007216,
+      "recall": 0.5985843347604589,
+      "tp": 257672,
+      "fp": 213503,
+      "fn": 172797,
+      "fixed05_dice": 0.5700562995006202,
+      "fixed05_iou": 0.39865646409822936,
+      "fixed05_precision": 0.6021165798756929,
+      "fixed05_recall": 0.5412375804064868,
+      "fixed05_tp": 232986,
+      "fixed05_fp": 153959,
+      "fixed05_fn": 197483,
+      "macro_case_dice": 0.4730770550274483
+    },
+    {
+      "experiment": "E4-symmetric",
+      "epoch": 32,
+      "threshold": 0.0005,
+      "n_cases": 30,
+      "n_slices": 1947,
+      "val_dice": 0.5649601483168325,
+      "val_iou": 0.393689518555312,
+      "val_precision": 0.5478442897484731,
+      "val_recall": 0.5831799711626687,
+      "dice": 0.48458023280207196,
+      "iou": 0.3197663401857825,
+      "precision": 0.3689866790409298,
+      "recall": 0.7056373397387501,
+      "tp": 303755,
+      "fp": 519459,
+      "fn": 126714,
+      "fixed05_dice": 0.4939182327984577,
+      "fixed05_iou": 0.3279491482831039,
+      "fixed05_precision": 0.38809505159758,
+      "fixed05_recall": 0.6790872281163104,
+      "fixed05_tp": 292326,
+      "fixed05_fp": 460907,
+      "fixed05_fn": 138143,
+      "macro_case_dice": 0.43509381694942373
+    }
+  ],
+  "small_lesions": [
+    {
+      "experiment": "E1-repro",
+      "volume_cutoff_mm3": 505.4643714387513,
+      "n_lesions": 56,
+      "n_cases": 18,
+      "mean_coverage": 0.1596169193934557,
+      "median_coverage": 0.0,
+      "zero_coverage_lesions": 47
+    },
+    {
+      "experiment": "E3",
+      "volume_cutoff_mm3": 505.4643714387513,
+      "n_lesions": 56,
+      "n_cases": 18,
+      "mean_coverage": 0.16693753174200102,
+      "median_coverage": 0.0,
+      "zero_coverage_lesions": 46
+    },
+    {
+      "experiment": "E4-fn07",
+      "volume_cutoff_mm3": 505.4643714387513,
+      "n_lesions": 56,
+      "n_cases": 18,
+      "mean_coverage": 0.17124369042005386,
+      "median_coverage": 0.0,
+      "zero_coverage_lesions": 45
+    },
+    {
+      "experiment": "E4-symmetric",
+      "volume_cutoff_mm3": 505.4643714387513,
+      "n_lesions": 56,
+      "n_cases": 18,
+      "mean_coverage": 0.16040100250626566,
+      "median_coverage": 0.0,
+      "zero_coverage_lesions": 47
+    }
+  ],
+  "paired_differences": [
+    {
+      "experiment": "E3",
+      "reference": "E1-repro",
+      "mean_coverage_difference": 0.007320612348545308,
+      "components_improved": 3,
+      "components_worse": 3
+    },
+    {
+      "experiment": "E4-symmetric",
+      "reference": "E3",
+      "mean_coverage_difference": -0.006536529235735353,
+      "components_improved": 6,
+      "components_worse": 7
+    },
+    {
+      "experiment": "E4-fn07",
+      "reference": "E3",
+      "mean_coverage_difference": 0.0043061586780528405,
+      "components_improved": 7,
+      "components_worse": 5
+    },
+    {
+      "experiment": "E4-fn07",
+      "reference": "E4-symmetric",
+      "mean_coverage_difference": 0.010842687913788186,
+      "components_improved": 8,
+      "components_worse": 5
+    }
+  ],
+  "definition": {
+    "connectivity": 26,
+    "quantile": 0.25,
+    "training_lesions": 1115,
+    "cutoff_mm3": 505.4643714387513
+  },
+  "cache_gt_roundtrip": {
+    "mean_coverage": 0.665310328295897,
+    "zero_coverage_lesions": 11
+  },
+  "inference_profiles": {
+    "E1-repro": {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batch": 1,
+      "iterations": 100,
+      "latency_mean_ms": 2.67548415184021,
+      "latency_p50_ms": 2.5783519744873047,
+      "latency_p95_ms": 3.3121904611587523,
+      "peak_allocated_mib": 25.91845703125,
+      "additional_peak_allocated_mib": 13.75
+    },
+    "E3": {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batch": 1,
+      "iterations": 100,
+      "latency_mean_ms": 3.1696588921546938,
+      "latency_p50_ms": 3.0996479988098145,
+      "latency_p95_ms": 3.7638656377792357,
+      "peak_allocated_mib": 28.05908203125,
+      "additional_peak_allocated_mib": 15.75
+    },
+    "E4-fn07": {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batch": 1,
+      "iterations": 100,
+      "latency_mean_ms": 3.2489779233932494,
+      "latency_p50_ms": 3.1656960248947144,
+      "latency_p95_ms": 3.7704704999923706,
+      "peak_allocated_mib": 28.05908203125,
+      "additional_peak_allocated_mib": 15.75
+    },
+    "E4-symmetric": {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batch": 1,
+      "iterations": 100,
+      "latency_mean_ms": 3.3969049620628358,
+      "latency_p50_ms": 3.333631992340088,
+      "latency_p95_ms": 4.095660996437073,
+      "peak_allocated_mib": 28.05908203125,
+      "additional_peak_allocated_mib": 15.75
+    }
+  }
+}

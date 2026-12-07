@@ -1,0 +1,6 @@
+{
+  "id": "E4-fn07",
+  "attention": true,
+  "initialization": "attention_seed42",
+  "loss": {"name": "focal_tversky", "fn_weight": 0.7, "fp_weight": 0.3, "gamma": 1.3333333333333333, "smooth": 1.0}
+}

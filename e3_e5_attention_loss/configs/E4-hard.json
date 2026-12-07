@@ -1,0 +1,25 @@
+{
+  "id": "E4-hard",
+  "attention": true,
+  "in_channels": 3,
+  "initialization": "e4_context_hard_seed42",
+  "loss": {"name": "focal_tversky", "fn_weight": 0.7, "fp_weight": 0.3, "gamma": 1.3333333333333333, "smooth": 1.0},
+  "optimizer": {"name": "AdamW", "lr": 0.00022, "min_lr": 0.00002, "weight_decay": 0.0001},
+  "steps_per_epoch": 1024,
+  "min_epochs": 24,
+  "max_epochs": 32,
+  "early_stop_patience": 15,
+  "save_all_epochs": true,
+  "warm_logit_scale": 0.45,
+  "hard_example_fraction": 0.35,
+  "augmentation": {
+    "horizontal_flip_probability": 0.5,
+    "rotation_degrees": 7,
+    "scale_range": [0.94, 1.08],
+    "translation_fraction": 0.032,
+    "intensity_gain": [0.94, 1.06],
+    "intensity_offset": 0.018,
+    "small_positive_quantile": 0.25,
+    "reserve_small_positive_fraction": 0.15
+  }
+}

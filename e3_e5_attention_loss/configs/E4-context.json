@@ -1,0 +1,23 @@
+{
+  "id": "E4-context",
+  "attention": true,
+  "in_channels": 3,
+  "initialization": "e4_fn07_context_seed42",
+  "loss": {"name": "focal_tversky", "fn_weight": 0.7, "fp_weight": 0.3, "gamma": 1.3333333333333333, "smooth": 1.0},
+  "optimizer": {"name": "AdamW", "lr": 0.00045, "min_lr": 0.00004, "weight_decay": 0.0001},
+  "steps_per_epoch": 1024,
+  "min_epochs": 40,
+  "max_epochs": 64,
+  "early_stop_patience": 20,
+  "save_all_epochs": true,
+  "augmentation": {
+    "horizontal_flip_probability": 0.5,
+    "rotation_degrees": 12,
+    "scale_range": [0.88, 1.15],
+    "translation_fraction": 0.05,
+    "intensity_gain": [0.9, 1.10],
+    "intensity_offset": 0.025,
+    "small_positive_quantile": 0.25,
+    "reserve_small_positive_fraction": 0.20
+  }
+}

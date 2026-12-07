@@ -1,0 +1,6 @@
+{
+  "id": "E3",
+  "attention": true,
+  "initialization": "attention_seed42",
+  "loss": {"name": "bce_dice", "smooth": 1.0}
+}
