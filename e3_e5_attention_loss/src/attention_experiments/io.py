@@ -9,7 +9,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[3]
 EXP_DIR = Path(__file__).resolve().parents[2]
 CONFIGS = EXP_DIR / "configs"
-EXPERIMENTS = ("E3", "E4-fn07", "E4-symmetric", "E1-repro", "E2-shared")
+EXPERIMENTS = ("E3", "E4-fn07", "E4-symmetric", "E1-repro", "E2-shared", "E1-repro-b", "E2-shared-b")
 
 
 def read_json(path):

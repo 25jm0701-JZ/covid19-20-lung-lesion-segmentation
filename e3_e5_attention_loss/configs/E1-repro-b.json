@@ -1,0 +1,9 @@
+{
+  "id": "E1-repro-b",
+  "attention": false,
+  "initialization": "e1_reproduction_seed42",
+  "steps_per_epoch": 2048,
+  "max_epochs": 30,
+  "early_stop_patience": 10,
+  "loss": {"name": "bce_dice", "smooth": 1.0}
+}
