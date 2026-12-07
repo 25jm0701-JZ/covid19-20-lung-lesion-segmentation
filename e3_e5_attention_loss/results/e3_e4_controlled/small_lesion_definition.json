@@ -1,0 +1,11 @@
+{
+  "source": {
+    "connectivity": 26,
+    "train_quantile": 0.25,
+    "manifest_sha256": "3bc5e766b3085b29ea6b9888f06bd989f92989522fd3221afeb0d8a2a3ca8328",
+    "raw_source": "Train"
+  },
+  "cutoff_mm3": 505.4643714387513,
+  "training_lesions": 1115,
+  "volumes_sha256": "12b8ab51853447ce7386ac78002a90c32550542ffa423f25b7d68855769d773e"
+}

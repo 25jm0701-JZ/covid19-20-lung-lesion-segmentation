@@ -1,0 +1,6 @@
+{
+  "id": "E1-repro",
+  "attention": false,
+  "initialization": "e1_reproduction_seed42",
+  "loss": {"name": "bce_dice", "smooth": 1.0}
+}
