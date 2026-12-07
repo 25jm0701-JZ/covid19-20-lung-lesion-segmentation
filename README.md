@@ -55,22 +55,23 @@ the shared files stay at the root and the E1 → E2 → E3 → E4 → E5 chain s
 
 | ID | Model | Status | Validation Dice | Test Dice | Where |
 |---|---|---|---:|---:|---|
-| E1 | Standard 2D U-Net | **done** (round 2, threshold 0.0005) | 0.4513 | 0.3835 | [`e1_unet/`](e1_unet/README.md) |
-| E2 | UNet++ | **done** (threshold 0.05, epoch 19) | 0.7206 | 0.6650 | [`e2_unetpp/`](e2_unetpp/README.md) |
+| **E1-repro** | U-Net retrained on the shared recipe | **baseline** for E3/E4 (t=0.20, ep 35) | 0.6418 | **0.5821** | [`e3_e5_attention_loss/`](e3_e5_attention_loss/README.md) |
+| E1 | Standard 2D U-Net (legacy recipe) | done (t=0.0005, ep 41) — recipe-superseded | 0.4513 | 0.3835 | [`e1_unet/`](e1_unet/README.md) |
+| E2 | UNet++ (independent recipe) | done (t=0.05, ep 19) — **not recipe-matched**; superseded by `E2-shared` (pending) | 0.7206 | 0.6650 | [`e2_unetpp/`](e2_unetpp/README.md) |
 | E3 | Attention U-Net (BCE + Soft Dice) | **done** (threshold 0.05, epoch 28) | 0.5751 | 0.4889 | [`e3_e5_attention_loss/`](e3_e5_attention_loss/README.md) |
 | E4 | Attention U-Net + Focal Tversky (`0.7/0.3`) | **done** (threshold 0.0001, epoch 47) | 0.6498 | 0.5716 | [`e3_e5_attention_loss/`](e3_e5_attention_loss/README.md) |
-| E5 | E5 Dual-Model Fusion (`E5-wide` ROI + `E5-nested`) | **done** (val-locked `logit_0.65`, `t=0.4762`) | 0.7382 | 0.6980 | [`e3_e5_attention_loss/`](e3_e5_attention_loss/README.md) |
+| E5 | E5 Dual-Model Fusion (`E5-wide` ROI + `E5-nested`) | **done** — separate track (384 ROI, 3-channel input) | 0.7382 | 0.6980 | [`e3_e5_attention_loss/`](e3_e5_attention_loss/README.md) |
 
 All Dice values in the table use pooled voxel counts on the shared `256×256` grid. Case-macro test Dice: E1 `0.3568`, E2 `0.5949`, E3 `0.4669`, E4-fn07 `0.4731`, E5 Dual-Model Fusion `0.6211` (independent `E5-wide` without E2 weights: test pooled Dice `0.6941`; explicit `E5 + E2 Assisted`: `0.7076`). Sampling, Soft Dice smoothing and validation-search details are documented in [E2 implementation](e2_unetpp/E2_IMPLEMENTATION_CN.md) and [E3–E5 results](e3_e5_attention_loss/docs/E3_E5_RESULTS_CN.md).
 
-E1 and E2 are **not** trained under one identical recipe, so the 0.2815 Dice gap above mixes architecture with
-training-recipe differences. The controlled comparison uses the retrained U-Net baseline (E1-repro, test Dice
-0.5821), which puts the UNet++ structural gain at **+0.083**. Which numbers may sit in the same table, and which
-project-plan clauses were consciously deviated from, are spelled out in
-[`COMPARABILITY_CN.md`](COMPARABILITY_CN.md) (Chinese).
+**The comparable row set is `E1-repro / E2-shared / E3 / E4`** — identical 512-step recipe, shared cache,
+same evaluation script. `E1`, `E2` and `E5` stay in the table only for provenance:
+`E1` uses the legacy recipe, `E2` uses an independent recipe (its 0.6650 is superseded once `E2-shared` lands),
+and `E5` changes the input resolution and channel count. The naive E1→E2 gap of 0.2815 mixes architecture with
+recipe and must not be quoted; the controlled UNet++ gain is measured against `E1-repro` only. Plan deviations
+and the per-experiment recipes are listed in [`COMPARABILITY_CN.md`](COMPARABILITY_CN.md) (Chinese).
 
-E1 remains the reference row for the shared data, split, preprocessing and metric definitions — but before
-quoting a cross-experiment gap, check the recipe behind each number and report the threshold with it.
+Before quoting any cross-experiment gap, check the recipe behind each number and report the threshold with it.
 
 ## Branch suggestions
 
