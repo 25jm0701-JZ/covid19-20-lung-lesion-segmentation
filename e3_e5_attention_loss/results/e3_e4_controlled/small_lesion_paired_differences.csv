@@ -1,0 +1,5 @@
+﻿experiment,reference,mean_coverage_difference,components_improved,components_worse
+E3,E1-repro,0.007320612348545308,3,3
+E4-symmetric,E3,-0.006536529235735353,6,7
+E4-fn07,E3,0.0043061586780528405,7,5
+E4-fn07,E4-symmetric,0.010842687913788186,8,5

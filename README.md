@@ -2,11 +2,12 @@
 
 A course project comparing deep-learning approaches for segmenting COVID-19 lesions in chest CT. This repository is the project coordination and reproducibility hub: it contains the fixed case split, the shared preprocessing method, and the per-experiment code and result tables — but **does not contain CT scans, masks, cached image data, or model weights**. Each group member downloads the public data locally and prepares it with the same script and configuration.
 
-## Shared Data & Protocol → E1 → E2
+## Shared Data & Protocol → E1 → E2 → E3–E5
 
 - **Shared Data & Protocol:** [preprocessing](DATA_AND_PREPROCESSING.md), [fixed split](split_seed42.csv), [experiment protocol](MODEL_EXPERIMENT_PROTOCOL_CN.md), [project handoff](PROJECT_HANDOFF_FOR_AI_CN.md).
 - **E1:** [2D U-Net](e1_unet/README.md).
 - **E2:** [UNet++ entry point](e2_unetpp/README.md), [experiment note](e2_unetpp/E2_MODEL_NOTE_LUOLIN.md), [results and verified comparison](e2_unetpp/E2_RESULTS_CN.md), [implementation](e2_unetpp/E2_IMPLEMENTATION_CN.md), [per-case metrics](e2_unetpp/E2_test_per_case.csv), [data processing report](e2_unetpp/DATA_PROCESSING_REPORT_CN.md).
+- **E3–E5:** [Attention U-Net, Loss Ablation & E5 Optimization entry point](e3_e5_attention_loss/README.md), [complete E3–E5 results & locked test report](e3_e5_attention_loss/docs/E3_E5_RESULTS_CN.md), [implementation notes](e3_e5_attention_loss/docs/ATTENTION_EXPERIMENTS_CN.md), [E3/E4 metrics](e3_e5_attention_loss/results/e3_e4_controlled/validation_test_metrics.csv), [E5 locked test metrics](e3_e5_attention_loss/results/e5_optimization/e5_test_metrics.csv).
 
 ## Project workflow
 
@@ -28,20 +29,26 @@ covid19-20-lung-lesion-segmentation/
 ├── preprocess_config.json          shared preprocessing settings (v1)
 ├── split_seed42.csv                the only case-level split: 139 / 30 / 30
 ├── create_data_deliverables.py     shared CT/mask audit and QC exports
+├── e1_unet/                        E1 — standard 2D U-Net baseline
+│   ├── README.md                   model, results, run commands
+│   ├── configs/                    round-1 and official (round-2) configs
+│   ├── docs/                       results write-up + metric protocol
+│   ├── results/                    frozen CSVs/JSONs (no weights)
+│   └── src/                        model, data loader, train/calibrate/evaluate/predict
 ├── e2_unetpp/                      E2 — UNet++ code, notes and metrics
 │   ├── models/unetpp.py            network implementation
 │   ├── train_e2.py                 training and evaluation entry point
 │   └── README.md                   E2 run commands and result links
-└── e1_unet/                        E1 — standard 2D U-Net baseline
-    ├── README.md                   model, results, run commands
-    ├── configs/                    round-1 and official (round-2) configs
-    ├── docs/                       results write-up + metric protocol
-    ├── results/                    frozen CSVs/JSONs (no weights)
-    └── src/                        model, data loader, train/calibrate/evaluate/predict
+└── e3_e5_attention_loss/           E3–E5 — Attention U-Net, Focal Tversky ablation & E5 optimization
+    ├── README.md                   models, val/test summary, run commands
+    ├── configs/                    E1-repro, E3, E4-*, E5-* JSON configs
+    ├── docs/                       results report & implementation notes (Chinese)
+    ├── results/                    frozen val/test CSVs, JSONs & figures (no weights)
+    └── src/attention_experiments/  models, losses, train/validate/test evaluation package
 ```
 
-Each experiment lives in its own top-level folder (`e1_unet/`, `e2_unetpp/`, …) so that
-the shared files stay at the root and the E1 → E2 → E3 → E4 chain stays readable.
+Each experiment lives in its own top-level folder (`e1_unet/`, `e2_unetpp/`, `e3_e5_attention_loss/`, …) so that
+the shared files stay at the root and the E1 → E2 → E3 → E4 → E5 chain stays readable.
 
 ## Experiments
 
@@ -49,10 +56,11 @@ the shared files stay at the root and the E1 → E2 → E3 → E4 chain stays re
 |---|---|---|---:|---:|---|
 | E1 | Standard 2D U-Net | **done** (round 2, threshold 0.0005) | 0.4513 | 0.3835 | [`e1_unet/`](e1_unet/README.md) |
 | E2 | UNet++ | **done** (threshold 0.05, epoch 19) | 0.7206 | 0.6650 | [`e2_unetpp/`](e2_unetpp/README.md) |
-| E3 | Attention U-Net | planned | — | — | — |
-| E4 | Loss ablation | planned | — | — | — |
+| E3 | Attention U-Net (BCE + Soft Dice) | **done** (threshold 0.05, epoch 28) | 0.5751 | 0.4889 | [`e3_e5_attention_loss/`](e3_e5_attention_loss/README.md) |
+| E4 | Attention U-Net + Focal Tversky (`0.7/0.3`) | **done** (threshold 0.0001, epoch 47) | 0.6498 | 0.5716 | [`e3_e5_attention_loss/`](e3_e5_attention_loss/README.md) |
+| E5 | E5 Dual-Model Fusion (`E5-wide` ROI + `E5-nested`) | **done** (val-locked `logit_0.65`, `t=0.4762`) | 0.7382 | 0.6980 | [`e3_e5_attention_loss/`](e3_e5_attention_loss/README.md) |
 
-E2 Dice values in the table use pooled voxel counts. Its case-macro test Dice is 0.5949 (E1: 0.3568). Sampling, Soft Dice smoothing and validation-search differences are documented in [E2 implementation](e2_unetpp/E2_IMPLEMENTATION_CN.md).
+All Dice values in the table use pooled voxel counts on the shared `256×256` grid. Case-macro test Dice: E1 `0.3568`, E2 `0.5949`, E3 `0.4669`, E4-fn07 `0.4731`, E5 Dual-Model Fusion `0.6211` (independent `E5-wide` without E2 weights: test pooled Dice `0.6941`; explicit `E5 + E2 Assisted`: `0.7076`). Sampling, Soft Dice smoothing and validation-search details are documented in [E2 implementation](e2_unetpp/E2_IMPLEMENTATION_CN.md) and [E3–E5 results](e3_e5_attention_loss/docs/E3_E5_RESULTS_CN.md).
 
 E1 is the reference row: any new model must be trained and selected under the same rules,
 and its numbers must be reported with the threshold and the aggregation used.

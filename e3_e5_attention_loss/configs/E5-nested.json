@@ -1,0 +1,36 @@
+{
+  "id": "E5-nested",
+  "architecture": "nested_unet",
+  "attention": true,
+  "depth": 4,
+  "base_channels": 16,
+  "in_channels": 3,
+  "out_channels": 1,
+  "initialization": "e5_nested_from_e4_e2_seed42",
+  "freeze_batch_norm_statistics": true,
+  "loss": {
+    "name": "focal_tversky_bce",
+    "fn_weight": 0.7,
+    "fp_weight": 0.3,
+    "gamma": 1.3333333333333333,
+    "smooth": 1.0,
+    "bce_fraction": 0.45,
+    "bce_positive_weight": 1.25
+  },
+  "optimizer": {"name": "AdamW", "lr": 0.00009, "min_lr": 0.000014, "weight_decay": 0.0001},
+  "steps_per_epoch": 704,
+  "min_epochs": 17,
+  "max_epochs": 27,
+  "early_stop_patience": 13,
+  "save_all_epochs": true,
+  "augmentation": {
+    "horizontal_flip_probability": 0.5,
+    "rotation_degrees": 7,
+    "scale_range": [0.94, 1.07],
+    "translation_fraction": 0.030,
+    "intensity_gain": [0.94, 1.06],
+    "intensity_offset": 0.015,
+    "small_positive_quantile": 0.25,
+    "reserve_small_positive_fraction": 0.12
+  }
+}
