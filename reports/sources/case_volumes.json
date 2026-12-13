@@ -1,0 +1,14 @@
+{
+  "cases": 199,
+  "volume_ml_min": 1.421022036626816,
+  "volume_ml_median": 104.96071343326194,
+  "volume_ml_max": 1680.3024293097633,
+  "min_case": "volume-covid19-A-0413",
+  "max_case": "volume-covid19-A-0557",
+  "A0003": {
+    "voxels": 738319,
+    "total": 76283904,
+    "volume_ml": 404.3034948209149,
+    "pct": 0.9678568627006819
+  }
+}
