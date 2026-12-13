@@ -340,6 +340,7 @@ def main():
     # 3. Save summary metrics & per-case tables
     write_csv(out_dir / "e5_test_metrics.csv", results)
     for key, fname in [
+        ("E5-wide (ROI, Joint)", "per_case_e5_wide.csv"),
         ("E5-two-view (crop_0.65)", "per_case_e5_two_view.csv"),
         ("E5-nested (Transfer, Joint)", "per_case_e5_nested_joint.csv"),
         ("E5 Dual-Model Fusion (Dice)", "per_case_e5_dual_fusion_dice.csv"),
